@@ -40,7 +40,7 @@ import {
   ExpandLess as ExpandLessIcon,
 } from "@material-ui/icons";
 import { Alert } from "@material-ui/lab";
-import { formatMessage, withModulesManager, Helmet, decodeId } from "@stssocialst-stp/fe-core";
+import { formatMessage, withModulesManager, Helmet, decodeId, QuickSearchBar } from "@stssocialst-stp/fe-core";
 
 import {
   fetchPermissoesDisponiveis,
@@ -301,21 +301,11 @@ function RolesPermissionsTab({ classes, intl }) {
           </Typography>
         </div>
         <div style={{ padding: 8 }}>
-          <TextField
-            size="small"
-            variant="outlined"
-            fullWidth
+          <QuickSearchBar
             placeholder={formatMessage(intl, "admin", "rolePerms.searchRole")}
             value={searchRole}
-            onChange={(e) => setSearchRole(e.target.value)}
+            onChange={setSearchRole}
             className={classes.searchField}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <SearchIcon fontSize="small" />
-                </InputAdornment>
-              ),
-            }}
           />
           <List dense className={classes.roleList}>
             {filteredRoles.map((role) => (
