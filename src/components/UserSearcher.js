@@ -181,7 +181,7 @@ class UserSearcher extends Component {
           />
         )}
         <Searcher
-            quickSearch={{ filterKey: "username", placeholder: "Pesquisar por username, nome, email..." }}
+            quickSearch={{ filterKey: "str", placeholder: "Pesquisar por username, nome, email..." }}
             persistFilters
             searcherKey="admin_users"
           module="user"
