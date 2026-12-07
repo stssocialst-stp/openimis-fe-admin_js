@@ -72,14 +72,6 @@ class AdminMainMenu extends Component {
       );
     }
 
-    if (rights.includes(RIGHT_PRODUCTS)) {
-      entries.push({
-        text: formatMessage(this.props.intl, "admin", "menu.products"),
-        icon: <Tune />,
-        route: "/admin/products",
-        id: "admin.products",
-      });
-    }
     if (rights.includes(RIGHT_HEALTHFACILITIES)) {
       entries.push({
         text: formatMessage(this.props.intl, "admin", "menu.healthFacilities"),
@@ -87,23 +79,6 @@ class AdminMainMenu extends Component {
         route: "/location/healthFacilities",
         withDivider: true,
         id: "admin.healthFacilities",
-      });
-    }
-    if (rights.includes(RIGHT_PRICELISTMS)) {
-      entries.push({
-        text: formatMessage(this.props.intl, "admin", "menu.medicalServicesPrices"),
-        icon: <HealingOutlined />,
-        route: "/medical/pricelists/services",
-        id: "admin.services",
-      });
-    }
-    if (rights.includes(RIGHT_PRICELISTMI)) {
-      entries.push({
-        text: formatMessage(this.props.intl, "admin", "menu.medicalItemsPrices"),
-        icon: <LocalPharmacyOutlined />,
-        route: "/medical/pricelists/items",
-        id: "admin.items",
-        withDivider: true,
       });
     }
     if (rights.includes(RIGHT_MEDICALSERVICES)) {
